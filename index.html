@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monk Arena — Free Fire Tournaments &amp; eSports</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(15, 23, 42, 0.82);
+      --border: rgba(56, 189, 248, 0.22);
+      --cyan: #22d3ee;
+      --mint: #34d399;
+      --gold: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(34, 211, 238, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 10%, rgba(52, 211, 153, 0.1), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--mint);
+    }
+
+    .nav-actions { display: flex; gap: 10px; }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--mint));
+      color: #041016;
+      border: none;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 52px 16px 36px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin: 14px 0 12px;
+      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--mint));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .card p { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 600;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    /* Built-in Login / Signup Route Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .overlay.active { display: flex; }
+
+    .auth-box {
+      width: 100%;
+      max-width: 400px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: #070b14;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--cyan);
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #070b14;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .field input:focus { outline: none; border-color: var(--cyan); }
+
+    .auth-msg {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--mint);
+      min-height: 18px;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span>MONK ARENA</span>
+        <span class="badge">LIVE</span>
+      </div>
+      <div class="nav-actions">
+        <a href="#/login" class="btn">Sign In</a>
+        <a href="#/signup" class="btn btn-primary">Create Account</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="badge">Free Fire Tournament Platform</span>
+      <h1>Drop In. Compete. Win Bigger.</h1>
+      <p>
+        Daily Lone Wolf, Clash Squad, Battle Royale &amp; eSports tournaments with automated brackets,
+        squad enrollment, saved player IDs, and instant wallet rewards.
+      </p>
+      <div class="hero-cta">
+        <a href="#/login" class="btn btn-primary">Join Live Matches</a>
+        <a href="#modes" class="btn">Explore Modes</a>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="modes">🎮 Tournament Modes</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>Lone Wolf (1v1 / 2v2)</h3>
+          <p>Fast-paced duels with automated room ID &amp; password delivery.</p>
+        </div>
+        <div class="meta"><span>Auto Bracket</span><span>LIVE</span></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Clash Squad (4v4)</h3>
+          <p>Bring your squad, lock your slots, and climb the Hall of Fame.</p>
+        </div>
+        <div class="meta"><span>Squad Slots</span><span>OPEN</span></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Battle Royale &amp; eSports</h3>
+          <p>12-team kill-based point tables and daily custom rooms.</p>
+        </div>
+        <div class="meta"><span>Kill Points</span><span>DAILY</span></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Wallet &amp; Instant Rewards</h3>
+          <p>Seamless withdrawals, referral bonuses, and saved game UIDs.</p>
+        </div>
+        <div class="meta"><span>Instant Credit</span><span>ACTIVE</span></div>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Monk Arena · monkarena.in
+    </footer>
+  </div>
+
+  <!-- Built-in Login / Signup Route Overlay -->
+  <div class="overlay" id="authOverlay">
+    <div class="auth-box">
+      <button class="close-btn" id="closeAuth" aria-label="Close">×</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" type="button">Sign In</button>
+        <button class="auth-tab" id="tabSignup" type="button">Create Account</button>
+      </div>
+
+      <form id="authForm">
+        <div class="field" id="uidField" style="display: none;">
+          <label for="gameUid">Free Fire UID / Username</label>
+          <input id="gameUid" type="text" placeholder="Enter your in-game UID" />
+        </div>
+        <div class="field">
+          <label for="email">Email or Mobile</label>
+          <input id="email" type="text" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" id="submitBtn">Sign In</button>
+        <div class="auth-msg" id="authMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const overlay = document.getElementById('authOverlay');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabSignup = document.getElementById('tabSignup');
+    const uidField = document.getElementById('uidField');
+    const submitBtn = document.getElementById('submitBtn');
+    const authMsg = document.getElementById('authMsg');
+    let mode = 'login';
+
+    function setMode(next) {
+      mode = next;
+      const isSignup = next === 'signup';
+      tabLogin.classList.toggle('active', !isSignup);
+      tabSignup.classList.toggle('active', isSignup);
+      uidField.style.display = isSignup ? 'block' : 'none';
+      submitBtn.textContent = isSignup ? 'Create Account' : 'Sign In';
+      authMsg.textContent = '';
+    }
+
+    function syncRoute() {
+      const h = location.hash;
+      if (h === '#/login') {
+        setMode('login');
+        overlay.classList.add('active');
+      } else if (h === '#/signup') {
+        setMode('signup');
+        overlay.classList.add('active');
+      } else {
+        overlay.classList.remove('active');
+      }
+    }
+
+    tabLogin.addEventListener('click', () => { location.hash = '#/login'; });
+    tabSignup.addEventListener('click', () => { location.hash = '#/signup'; });
+    document.getElementById('closeAuth').addEventListener('click', () => { location.hash = ''; });
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) location.hash = ''; });
+
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Backend API ready hone par yahan fetch('/api/login') ya Firebase Auth connect karein
+      authMsg.textContent = mode === 'login'
+        ? 'Login submitted. Connect your backend/Firebase API to complete sign-in.'
+        : 'Account request ready. Connect your backend/Firebase API to register.';
+    });
+
+    window.addEventListener('hashchange', syncRoute);
+    syncRoute();
+  </script>
+</body>
+</html>
