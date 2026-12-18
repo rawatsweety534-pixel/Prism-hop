@@ -3,394 +3,666 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monk Arena — Free Fire Tournaments &amp; eSports</title>
+  <title>PRISM HOP — Blaze Eagle Studio</title>
   <style>
     :root {
-      --bg: #070b14;
-      --card: rgba(15, 23, 42, 0.82);
-      --border: rgba(56, 189, 248, 0.22);
+      --bg1: #0b1636;
+      --bg2: #11245a;
+      --panel: rgba(10, 22, 58, 0.78);
+      --line: rgba(125, 211, 252, 0.35);
+      --pink: #ff2e93;
       --cyan: #22d3ee;
-      --mint: #34d399;
       --gold: #fbbf24;
       --text: #f8fafc;
-      --muted: #94a3b8;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 20% 0%, rgba(34, 211, 238, 0.14), transparent 40%),
-        radial-gradient(circle at 80% 10%, rgba(52, 211, 153, 0.1), transparent 35%),
-        var(--bg);
+        linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 50% 35%, var(--bg2), var(--bg1));
+      background-size: 44px 44px, 44px 44px, 100% 100%;
       color: var(--text);
       min-height: 100vh;
+      overflow: hidden;
     }
 
-    .wrap {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-    }
-
-    header {
+    /* Splash Screen */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at center, #132556, #060b1d);
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
-      padding: 14px 18px;
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.4px;
-    }
-
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: var(--mint);
-    }
-
-    .nav-actions { display: flex; gap: 10px; }
-
-    .btn {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.92);
-      color: var(--text);
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      display: inline-block;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), var(--mint));
-      color: #041016;
-      border: none;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 52px 16px 36px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.15;
-      margin: 14px 0 12px;
-      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--mint));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: 0 auto 24px;
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.55;
-    }
-
-    .hero-cta {
-      display: flex;
       justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 28px 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
+      transition: opacity 0.35s ease;
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    .eagle-box {
+      width: 170px;
+      height: 170px;
+      border-radius: 24px;
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      background: radial-gradient(circle, rgba(251,146,60,0.22), rgba(15,23,42,0.9));
+      display: grid;
+      place-items: center;
+      font-size: 4.2rem;
+      box-shadow: 0 0 40px rgba(251, 146, 60, 0.3);
+    }
+    .studio-title {
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-size: 1.35rem;
+      color: #fde68a;
+    }
+    .bar-wrap {
+      width: 240px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #fb7185);
+      transition: width 0.2s ease;
     }
 
-    .card {
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+    /* Main Hub */
+    #app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      padding: 12px 16px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      z-index: 5;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--line);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .hub-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 110px 1fr 110px;
+      align-items: center;
+      gap: 12px;
+      z-index: 5;
+    }
+
+    .side-col {
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
 
-    .card h3 { font-size: 1.05rem; margin-bottom: 4px; }
-    .card p { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
-
-    .meta {
-      display: flex;
-      justify-content: space-between;
+    .side-btn {
+      background: var(--panel);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 8px;
+      color: #fff;
+      font-weight: 700;
       font-size: 0.82rem;
-      color: var(--gold);
-      font-weight: 600;
-      padding-top: 8px;
-      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .side-btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+
+    .center-hub {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
-    /* Built-in Login / Signup Route Modal */
+    .cube-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      background: var(--gold);
+      border: 3px solid #fef08a;
+      display: grid;
+      place-items: center;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 1.4rem;
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.45);
+    }
+
+    .logo {
+      font-size: clamp(2.4rem, 7vw, 4.6rem);
+      font-weight: 950;
+      letter-spacing: 3px;
+      line-height: 1;
+      background: linear-gradient(180deg, #ff79c6, var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 0 #5b0e36);
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .mode-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: #fda4af;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .play-btn {
+      margin-top: 4px;
+      width: min(440px, 88vw);
+      padding: 18px 28px;
+      border-radius: 18px;
+      border: 2px solid #fbcfe8;
+      background: linear-gradient(180deg, #ff4da6, #db1b78);
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 46, 147, 0.45);
+    }
+    .play-btn:active { transform: translateY(2px); }
+
+    .bottombar {
+      display: flex;
+      justify-content: flex-end;
+      z-index: 5;
+    }
+
+    /* Game View */
+    #gameView {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: linear-gradient(180deg, #22d3ee 0%, #22d3ee 58px, #1e3a8a 58px, #0b132b 100%);
+      z-index: 20;
+    }
+    #gameView.active { display: flex; }
+    .hud {
+      height: 58px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #06202a;
+      font-weight: 900;
+    }
+    .hp-bar {
+      width: 140px;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.25);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .hp-fill { height: 100%; width: 100%; background: #22c55e; }
+    #stage { flex: 1; width: 100%; display: block; }
+    .touch-controls {
+      position: fixed;
+      left: 0; right: 0; bottom: 18px;
+      padding: 0 22px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .touch-group { display: flex; gap: 14px; pointer-events: auto; }
+    .pad-btn {
+      width: 68px; height: 68px;
+      border-radius: 18px;
+      border: 2px solid rgba(255,255,255,0.45);
+      background: rgba(15, 23, 42, 0.55);
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* Modals & Login Route */
     .overlay {
       position: fixed;
       inset: 0;
+      z-index: 60;
       background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
     }
-
     .overlay.active { display: flex; }
-
-    .auth-box {
-      width: 100%;
-      max-width: 400px;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+    .modal {
+      width: min(460px, 95vw);
+      background: #0d1a3f;
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
       position: relative;
     }
-
-    .close-btn {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 1.3rem;
-      cursor: pointer;
+    .x-btn {
+      position: absolute; top: 12px; right: 14px;
+      background: transparent; border: none; color: #cbd5e1;
+      font-size: 1.4rem; cursor: pointer;
     }
-
-    .auth-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
-      background: #070b14;
-      padding: 4px;
-      border-radius: 10px;
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      flex: 1; padding: 9px; border-radius: 10px;
+      border: 1px solid var(--line); background: #071028; color: #fff;
+      font-weight: 700; cursor: pointer;
     }
-
-    .auth-tab {
-      flex: 1;
-      padding: 8px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .auth-tab.active {
-      background: rgba(34, 211, 238, 0.16);
-      color: var(--cyan);
-    }
-
+    .tab.active { background: var(--pink); border-color: var(--pink); }
     .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+    .field label { display: block; font-size: 0.82rem; color: #cbd5e1; margin-bottom: 4px; }
     .field input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: #070b14;
-      color: var(--text);
-      font-size: 0.92rem;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: #071028; color: #fff;
     }
-
-    .field input:focus { outline: none; border-color: var(--cyan); }
-
-    .auth-msg {
-      margin-top: 10px;
-      font-size: 0.84rem;
-      color: var(--mint);
-      min-height: 18px;
-      text-align: center;
+    .action-btn {
+      width: 100%; padding: 11px; border-radius: 12px; border: none;
+      background: linear-gradient(90deg, var(--pink), #fb7185);
+      color: #fff; font-weight: 800; cursor: pointer;
     }
-
-    footer {
-      margin-top: 40px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .msg { margin-top: 10px; font-size: 0.85rem; color: #67e8f9; min-height: 18px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <span>MONK ARENA</span>
-        <span class="badge">LIVE</span>
-      </div>
-      <div class="nav-actions">
-        <a href="#/login" class="btn">Sign In</a>
-        <a href="#/signup" class="btn btn-primary">Create Account</a>
-      </div>
-    </header>
+  <!-- Splash -->
+  <div id="splash">
+    <div class="eagle-box">🦅</div>
+    <div class="studio-title">BLAZE EAGLE STUDIO</div>
+    <div class="bar-wrap"><div class="bar-fill" id="barFill"></div></div>
+    <div id="loadTxt" style="font-size:0.82rem;color:#94a3b8;">LOADING 0%</div>
+  </div>
 
-    <section class="hero">
-      <span class="badge">Free Fire Tournament Platform</span>
-      <h1>Drop In. Compete. Win Bigger.</h1>
-      <p>
-        Daily Lone Wolf, Clash Squad, Battle Royale &amp; eSports tournaments with automated brackets,
-        squad enrollment, saved player IDs, and instant wallet rewards.
-      </p>
-      <div class="hero-cta">
-        <a href="#/login" class="btn btn-primary">Join Live Matches</a>
-        <a href="#modes" class="btn">Explore Modes</a>
-      </div>
-    </section>
+  <!-- Main Hub -->
+  <div id="app">
+    <div class="topbar">
+      <span>PRISM HOP</span>
+      <span class="pill">🪙 <span id="coinsTop">0</span></span>
+      <span class="pill">★ <span id="starsTop">0</span></span>
+    </div>
 
-    <h2 class="section-title" id="modes">🎮 Tournament Modes</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <h3>Lone Wolf (1v1 / 2v2)</h3>
-          <p>Fast-paced duels with automated room ID &amp; password delivery.</p>
+    <div class="hub-grid">
+      <div class="side-col">
+        <button class="side-btn" data-modal="shop">🛒<span>Shop</span></button>
+        <button class="side-btn" data-modal="missions">🎯<span>Missions</span></button>
+        <button class="side-btn" data-modal="daily">🎁<span>Daily</span></button>
+        <button class="side-btn" data-modal="settings">⚙️<span>Settings</span></button>
+        <button class="side-btn" data-modal="about">ℹ️<span>About</span></button>
+      </div>
+
+      <div class="center-hub">
+        <div class="cube-icon">• •</div>
+        <div class="logo">PRISM<br/>HOP</div>
+        <div class="stats-row">
+          <span>🏆 <span id="bestScore">0</span></span>
+          <span>🪙 <span id="coinsMid">0</span></span>
+          <button class="pill" style="cursor:pointer;" onclick="location.hash='#/login'">+ BUY</button>
         </div>
-        <div class="meta"><span>Auto Bracket</span><span>LIVE</span></div>
+        <div class="mode-row">
+          <span>GUEST MODE</span>
+          <button class="link-btn" onclick="location.hash='#/signup'">CREATE ACCOUNT</button>
+          <button class="link-btn" onclick="location.hash='#/login'">SIGN IN</button>
+        </div>
+        <button class="play-btn" id="playBtn">▶ PLAY LEVELS</button>
       </div>
 
-      <div class="card">
-        <div>
-          <h3>Clash Squad (4v4)</h3>
-          <p>Bring your squad, lock your slots, and climb the Hall of Fame.</p>
-        </div>
-        <div class="meta"><span>Squad Slots</span><span>OPEN</span></div>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3>Battle Royale &amp; eSports</h3>
-          <p>12-team kill-based point tables and daily custom rooms.</p>
-        </div>
-        <div class="meta"><span>Kill Points</span><span>DAILY</span></div>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3>Wallet &amp; Instant Rewards</h3>
-          <p>Seamless withdrawals, referral bonuses, and saved game UIDs.</p>
-        </div>
-        <div class="meta"><span>Instant Credit</span><span>ACTIVE</span></div>
+      <div class="side-col">
+        <button class="side-btn" onclick="startGame('endless')">♾️<span>Endless</span></button>
+        <button class="side-btn" data-modal="multiplayer">👥<span>Multiplayer</span></button>
+        <button class="side-btn" data-modal="maps">🗺️<span>Maps</span></button>
       </div>
     </div>
 
-    <footer>
-      © 2026 Monk Arena · monkarena.in
-    </footer>
+    <div class="bottombar">
+      <button class="pill" style="cursor:pointer;" id="fsBtn">⛶ Full</button>
+    </div>
   </div>
 
-  <!-- Built-in Login / Signup Route Overlay -->
-  <div class="overlay" id="authOverlay">
-    <div class="auth-box">
-      <button class="close-btn" id="closeAuth" aria-label="Close">×</button>
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tabLogin" type="button">Sign In</button>
-        <button class="auth-tab" id="tabSignup" type="button">Create Account</button>
+  <!-- Game Canvas View -->
+  <div id="gameView">
+    <div class="hud">
+      <div>
+        <div>Score: <span id="hudScore">0</span> · 🪙 <span id="hudCoins">0</span></div>
+        <div class="hp-bar"><div class="hp-fill" id="hpFill"></div></div>
       </div>
+      <div style="display:flex;gap:8px;">
+        <button class="pill" id="pauseBtn" style="cursor:pointer;">❚❚</button>
+        <button class="pill" id="exitBtn" style="cursor:pointer;">✕</button>
+      </div>
+    </div>
+    <canvas id="stage"></canvas>
+    <div class="touch-controls">
+      <div class="touch-group">
+        <button class="pad-btn" id="leftBtn">‹</button>
+        <button class="pad-btn" id="rightBtn">›</button>
+      </div>
+      <div class="touch-group">
+        <button class="pad-btn" id="jumpBtn">⌃</button>
+      </div>
+    </div>
+  </div>
 
+  <!-- Built-in Login / Signup Route Modal -->
+  <div class="overlay" id="authOverlay">
+    <div class="modal">
+      <button class="x-btn" onclick="location.hash=''">×</button>
+      <div class="tabs">
+        <button class="tab active" id="loginTab" onclick="location.hash='#/login'">Sign In</button>
+        <button class="tab" id="signupTab" onclick="location.hash='#/signup'">Create Account</button>
+      </div>
       <form id="authForm">
-        <div class="field" id="uidField" style="display: none;">
-          <label for="gameUid">Free Fire UID / Username</label>
-          <input id="gameUid" type="text" placeholder="Enter your in-game UID" />
+        <div class="field" id="userWrap" style="display:none;">
+          <label>Username</label>
+          <input type="text" placeholder="Player tag" />
         </div>
         <div class="field">
-          <label for="email">Email or Mobile</label>
-          <input id="email" type="text" placeholder="you@example.com" required />
+          <label>Email Address</label>
+          <input type="email" required placeholder="you@example.com" />
         </div>
         <div class="field">
-          <label for="password">Password</label>
-          <input id="password" type="password" placeholder="••••••••" required />
+          <label>Password</label>
+          <input type="password" required placeholder="••••••••" />
         </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;" id="submitBtn">Sign In</button>
-        <div class="auth-msg" id="authMsg"></div>
+        <button class="action-btn" id="authSubmit" type="submit">Sign In</button>
+        <div class="msg" id="authMsg"></div>
       </form>
     </div>
   </div>
 
+  <!-- Info Modal -->
+  <div class="overlay" id="infoOverlay">
+    <div class="modal">
+      <button class="x-btn" id="closeInfo">×</button>
+      <h3 id="infoTitle" style="margin-bottom:10px;"></h3>
+      <div id="infoBody" style="font-size:0.9rem;color:#cbd5e1;line-height:1.5;"></div>
+    </div>
+  </div>
+
   <script>
-    const overlay = document.getElementById('authOverlay');
-    const tabLogin = document.getElementById('tabLogin');
-    const tabSignup = document.getElementById('tabSignup');
-    const uidField = document.getElementById('uidField');
-    const submitBtn = document.getElementById('submitBtn');
-    const authMsg = document.getElementById('authMsg');
-    let mode = 'login';
+    // Splash progress
+    let pct = 0;
+    const barFill = document.getElementById('barFill');
+    const loadTxt = document.getElementById('loadTxt');
+    const splash = document.getElementById('splash');
+    const timer = setInterval(() => {
+      pct = Math.min(100, pct + 20);
+      barFill.style.width = pct + '%';
+      loadTxt.textContent = 'LOADING ' + pct + '%';
+      if (pct >= 100) {
+        clearInterval(timer);
+        setTimeout(() => splash.classList.add('hide'), 200);
+      }
+    }, 140);
 
-    function setMode(next) {
-      mode = next;
-      const isSignup = next === 'signup';
-      tabLogin.classList.toggle('active', !isSignup);
-      tabSignup.classList.toggle('active', isSignup);
-      uidField.style.display = isSignup ? 'block' : 'none';
-      submitBtn.textContent = isSignup ? 'Create Account' : 'Sign In';
-      authMsg.textContent = '';
+    // State
+    let coins = Number(localStorage.getItem('ph_coins') || 0);
+    let best = Number(localStorage.getItem('ph_best') || 0);
+    let dailyClaimed = localStorage.getItem('ph_daily') === new Date().toDateString();
+
+    function syncStats() {
+      document.getElementById('coinsTop').textContent = coins;
+      document.getElementById('coinsMid').textContent = coins;
+      document.getElementById('bestScore').textContent = best;
+      localStorage.setItem('ph_coins', coins);
+      localStorage.setItem('ph_best', best);
     }
+    syncStats();
 
-    function syncRoute() {
+    // Hash routing for #/login and #/signup
+    const authOverlay = document.getElementById('authOverlay');
+    const loginTab = document.getElementById('loginTab');
+    const signupTab = document.getElementById('signupTab');
+    const userWrap = document.getElementById('userWrap');
+    const authSubmit = document.getElementById('authSubmit');
+    const authMsg = document.getElementById('authMsg');
+    let authMode = 'login';
+
+    function syncAuthRoute() {
       const h = location.hash;
-      if (h === '#/login') {
-        setMode('login');
-        overlay.classList.add('active');
-      } else if (h === '#/signup') {
-        setMode('signup');
-        overlay.classList.add('active');
+      if (h === '#/login' || h === '#/signup') {
+        authMode = h === '#/signup' ? 'signup' : 'login';
+        const isSignup = authMode === 'signup';
+        loginTab.classList.toggle('active', !isSignup);
+        signupTab.classList.toggle('active', isSignup);
+        userWrap.style.display = isSignup ? 'block' : 'none';
+        authSubmit.textContent = isSignup ? 'Create Account' : 'Sign In';
+        authMsg.textContent = '';
+        authOverlay.classList.add('active');
       } else {
-        overlay.classList.remove('active');
+        authOverlay.classList.remove('active');
       }
     }
-
-    tabLogin.addEventListener('click', () => { location.hash = '#/login'; });
-    tabSignup.addEventListener('click', () => { location.hash = '#/signup'; });
-    document.getElementById('closeAuth').addEventListener('click', () => { location.hash = ''; });
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) location.hash = ''; });
+    window.addEventListener('hashchange', syncAuthRoute);
+    syncAuthRoute();
 
     document.getElementById('authForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      // Backend API ready hone par yahan fetch('/api/login') ya Firebase Auth connect karein
-      authMsg.textContent = mode === 'login'
-        ? 'Login submitted. Connect your backend/Firebase API to complete sign-in.'
-        : 'Account request ready. Connect your backend/Firebase API to register.';
+      authMsg.textContent = authMode === 'login'
+        ? 'Login form ready. Connect Firebase/Auth API to finish.'
+        : 'Signup form ready. Connect Firebase/Auth API to finish.';
     });
 
-    window.addEventListener('hashchange', syncRoute);
-    syncRoute();
+    // Side modals
+    const infoOverlay = document.getElementById('infoOverlay');
+    const infoTitle = document.getElementById('infoTitle');
+    const infoBody = document.getElementById('infoBody');
+    document.querySelectorAll('[data-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.modal;
+        if (key === 'daily') {
+          if (!dailyClaimed) {
+            coins += 20;
+            dailyClaimed = true;
+            localStorage.setItem('ph_daily', new Date().toDateString());
+            syncStats();
+            infoTitle.textContent = 'Daily Gift';
+            infoBody.textContent = 'Claimed +20 coins for today!';
+          } else {
+            infoTitle.textContent = 'Daily Gift';
+            infoBody.textContent = 'Already claimed today. Come back tomorrow.';
+          }
+        } else if (key === 'shop') {
+          infoTitle.textContent = 'Collection & Shop';
+          infoBody.textContent = 'Skins: Classic, Ice, Bubblegum, Toxic, Lava. Connect account/Firebase to buy.';
+        } else if (key === 'settings') {
+          infoTitle.textContent = 'Settings';
+          infoBody.textContent = 'Controls: Arrow keys / A-D to move, Space/W to jump, or use on-screen buttons.';
+        } else {
+          infoTitle.textContent = key.toUpperCase();
+          infoBody.textContent = 'PRISM HOP hub section ready for backend/room wiring.';
+        }
+        infoOverlay.classList.add('active');
+      });
+    });
+    document.getElementById('closeInfo').onclick = () => infoOverlay.classList.remove('active');
+
+    document.getElementById('fsBtn').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    // Simple 2D platformer runner
+    const gameView = document.getElementById('gameView');
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    let raf = null, paused = false, running = false;
+    const keys = { left: false, right: false, jump: false };
+    let player, spikes, coinObjs, score, runCoins, hp;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight - 58;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function startGame() {
+      resizeCanvas();
+      const groundY = canvas.height - 90;
+      player = { x: 140, y: groundY - 36, w: 36, h: 36, vx: 0, vy: 0, grounded: true };
+      spikes = [
+        { x: canvas.width * 0.65, y: groundY - 26, w: 32, h: 26 },
+        { x: canvas.width * 1.15, y: groundY - 26, w: 32, h: 26 }
+      ];
+      coinObjs = [
+        { x: canvas.width * 0.66, y: groundY - 75, r: 9, taken: false }
+      ];
+      score = 0; runCoins = 0; hp = 100; paused = false; running = true;
+      gameView.classList.add('active');
+      loop();
+    }
+
+    function stopGame() {
+      running = false;
+      cancelAnimationFrame(raf);
+      gameView.classList.remove('active');
+      syncStats();
+    }
+
+    document.getElementById('playBtn').onclick = () => startGame('levels');
+    document.getElementById('exitBtn').onclick = stopGame;
+    document.getElementById('pauseBtn').onclick = () => { paused = !paused; };
+
+    const bindPad = (id, k) => {
+      const el = document.getElementById(id);
+      el.onpointerdown = () => { keys[k] = true; };
+      el.onpointerup = el.onpointerleave = () => { keys[k] = false; };
+    };
+    bindPad('leftBtn', 'left');
+    bindPad('rightBtn', 'right');
+    bindPad('jumpBtn', 'jump');
+
+    window.addEventListener('keydown', e => {
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
+      if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') keys.jump = true;
+    });
+    window.addEventListener('keyup', e => {
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
+      if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') keys.jump = false;
+    });
+
+    function loop() {
+      if (!running) return;
+      if (!paused) {
+        const groundY = canvas.height - 90;
+        player.vx = (keys.right ? 4.2 : 0) - (keys.left ? 4.2 : 0);
+        player.x = Math.max(20, Math.min(canvas.width - 60, player.x + player.vx));
+        if (keys.jump && player.grounded) { player.vy = -12.5; player.grounded = false; }
+        player.vy += 0.65;
+        player.y += player.vy;
+        if (player.y >= groundY - player.h) {
+          player.y = groundY - player.h;
+          player.vy = 0;
+          player.grounded = true;
+        }
+
+        score += 0.25;
+        if (Math.floor(score) > best) best = Math.floor(score);
+
+        for (const s of spikes) {
+          s.x -= 4.2;
+          if (s.x < -40) s.x = canvas.width + Math.random() * 260;
+          if (player.x < s.x + s.w && player.x + player.w > s.x && player.y + player.h > s.y) {
+            hp = Math.max(0, hp - 1.5);
+            if (hp === 0) return stopGame();
+          }
+        }
+
+        for (const c of coinObjs) {
+          c.x -= 4.2;
+          if (c.x < -30) { c.x = canvas.width + Math.random() * 240; c.taken = false; }
+          if (!c.taken && Math.hypot(player.x + 18 - c.x, player.y + 18 - c.y) < 30) {
+            c.taken = true; coins += 1; runCoins += 1;
+          }
+        }
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(canvas.width, groundY); ctx.stroke();
+
+        // Player cube
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(player.x, player.y, player.w, player.h);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(player.x + 8, player.y + 10, 5, 5);
+        ctx.fillRect(player.x + 23, player.y + 10, 5, 5);
+
+        // Spikes
+        ctx.fillStyle = '#ff2e93';
+        for (const s of spikes) {
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y + s.h);
+          ctx.lineTo(s.x + s.w / 2, s.y);
+          ctx.lineTo(s.x + s.w, s.y + s.h);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Coins
+        ctx.fillStyle = '#facc15';
+        for (const c of coinObjs) {
+          if (c.taken) continue;
+          ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
+        }
+
+        document.getElementById('hudScore').textContent = Math.floor(score);
+        document.getElementById('hudCoins').textContent = runCoins;
+        document.getElementById('hpFill').style.width = hp + '%';
+      }
+      raf = requestAnimationFrame(loop);
+    }
   </script>
 </body>
 </html>
